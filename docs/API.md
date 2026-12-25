@@ -111,7 +111,7 @@ Static IPv4 interfaces: `{"status":"ok","interfaces":[{"name":"lan","label":"LAN
 Newest first, at most 20: `{"status":"ok","mode":"bufferbloat","history":[<run>, …]}` where a run is the object `control/run_nettest` returned (without `status`).
 
 ### GET status/overflow_status
-`{"status":"ok","monitor_enabled":false,"overflow_active":false,"moved_devices":["192.168.1.30"],"recent":["2026-12-25T10:00:00Z pct=91 rx_kbps=… tx_kbps=… wewan_pct=40 cap_kbps=0 throttled=0 moved=192.168.1.30"]}`
+`{"status":"ok","monitor_enabled":false,"overflow_active":false,"moved_devices":["192.168.1.50"],"recent":["2026-12-25T10:00:00Z pct=91 rx_kbps=… tx_kbps=… wewan_pct=40 cap_kbps=0 throttled=0 moved=192.168.1.50"]}`
 
 In `recent`, `pct` is the watched line's load and `wewan_pct` the overflow
 line's load (key name kept from 1.x).
