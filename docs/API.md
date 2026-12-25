@@ -16,11 +16,14 @@ key and secret (HTTP basic auth), like every OPNsense API.
 * **Safety:** every write validates all input, backs up `config.xml` to
   `/conf/qos-backups/` first (the path is returned as `backup`), and rolls
   back when the reload that applies it fails.
-* **Rights:** grant the ACL *Firewall: Shaper: QoS Manager* for everything,
-  or *Firewall: Shaper: QoS Manager (read only)* for every `GET` endpoint
-  below (status, `control/priorities`, `control/devices`,
+* **Rights:** two ACL entries. *Firewall: Shaper: QoS Manager*
+  (`page-firewall-qos`) covers the page and every `GET` endpoint below
+  (status, `control/priorities`, `control/devices`,
   `control/adaptive_status`, `control/scheduler_status`, settings reads,
-  `service/status`).
+  `service/status`). *Firewall: Shaper: QoS Manager: changes*
+  (`page-firewall-qos-edit`) covers every endpoint, writes included. The
+  plugin writes its files itself, so *Deny config write* does not stop the
+  second one.
 
 Terms used below:
 

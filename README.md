@@ -76,8 +76,11 @@ backup receives the settings. The daemons only act on the CARP master.
 ### API user
 
 For a monitoring tool or phone app, create a user with only the privilege
-*Firewall: Shaper: QoS Manager (read only)*, or *Firewall: Shaper: QoS
-Manager* to allow changes, and give it an API key.
+*Firewall: Shaper: QoS Manager* (`page-firewall-qos`, look only), add
+*Firewall: Shaper: QoS Manager: changes* (`page-firewall-qos-edit`) to allow
+changes, and give it an API key. Never give the second one to a read-only
+user: the plugin writes its files itself, so *Deny config write* does not
+stop it.
 
 ## First steps
 

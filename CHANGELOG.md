@@ -15,7 +15,8 @@ First public release.
   device-level overflow, WAN policy group, network test servers, provider
   database options, backup retention, cleanup on uninstall.
 - Settings tab with lines and gateway choice grids.
-- ACL entries: full access and read-only access.
+- ACL entries: `page-firewall-qos` (look) and `page-firewall-qos-edit`
+  (changes).
 - API: `status/version`, `status/lines`, `status/gateways`,
   `settings/*`, `service/status`, `service/reconfigure`.
 - High availability: settings are part of the HA configuration sync;
