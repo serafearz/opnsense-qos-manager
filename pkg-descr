@@ -1,0 +1,19 @@
+QoS Manager adds a single page under Firewall > Shaper > QoS Manager that
+sits on top of the built-in traffic shaper and firewall rules:
+
+* traffic priorities: change the weights of your shaper queues by category
+  (DNS/ACK, streaming, gaming, VoIP, ...) with preview and automatic rollback
+* adaptive shaping: a small daemon that tunes each internet line's shaper
+  pipe from live latency, to keep bufferbloat low without a fixed cap
+* device routing: send one device, a port or a destination out a chosen
+  gateway or gateway group, with the needed outbound NAT checked for you
+* device-level WAN overflow: when one line stays saturated, move the
+  heaviest device to another gateway as a whole (no split connections)
+* bufferbloat and speed tests per line, provider address lists, an audit
+  log and its own configuration backups with one-click restore
+
+Lines, gateways, interfaces and groups are discovered from the firewall's
+own configuration. Every change is backed up first and can be restored.
+
+This is a third-party plugin. It is not made or endorsed by the OPNsense
+project.

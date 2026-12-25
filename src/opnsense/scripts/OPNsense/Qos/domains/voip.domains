@@ -1,0 +1,12 @@
+# Built-in voip domains for the QoS Manager provider database.
+# One domain per line; subdomains seen in the resolver cache are included.
+# Add your own under Settings > Provider database instead of editing this file.
+zoom.us
+zoom.com
+teams.microsoft.com
+skype.com
+whatsapp.net
+discord.gg
+discord.media
+webex.com
+meet.google.com

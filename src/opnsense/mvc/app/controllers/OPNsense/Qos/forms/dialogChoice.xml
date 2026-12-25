@@ -1,0 +1,20 @@
+<form>
+    <field>
+        <id>choice.key</id>
+        <label>Key</label>
+        <type>text</type>
+        <help>Short stable key used by the API, for example wan or vpn.</help>
+    </field>
+    <field>
+        <id>choice.gateway</id>
+        <label>Gateway or group</label>
+        <type>text</type>
+        <help>Exact name of a gateway or gateway group.</help>
+    </field>
+    <field>
+        <id>choice.label</id>
+        <label>Label</label>
+        <type>text</type>
+        <help>Shown in the gateway lists.</help>
+    </field>
+</form>

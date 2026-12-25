@@ -1,0 +1,16 @@
+# Built-in social domains for the QoS Manager provider database.
+# One domain per line; subdomains seen in the resolver cache are included.
+# Add your own under Settings > Provider database instead of editing this file.
+facebook.com
+fbcdn.net
+instagram.com
+cdninstagram.com
+tiktok.com
+tiktokcdn.com
+twitter.com
+x.com
+twimg.com
+snapchat.com
+sc-cdn.net
+telegram.org
+whatsapp.com

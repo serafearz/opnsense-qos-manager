@@ -1,0 +1,33 @@
+#!/bin/sh
+# shellcheck disable=SC1091,SC2034
+#
+# Copyright (c) 2026 os-qos-manager contributors
+# SPDX-License-Identifier: BSD-2-Clause
+#
+# PROVIDE: qos_adaptive
+# REQUIRE: NETWORKING configd
+# KEYWORD: shutdown
+#
+# QoS Manager adaptive shaper.
+# Enabled through /etc/rc.conf.d/qos_adaptive, generated from the plugin settings.
+
+. /etc/rc.subr
+
+name="qos_adaptive"
+rcvar="qos_adaptive_enable"
+
+load_rc_config "$name"
+: "${qos_adaptive_enable:=NO}"
+
+pidfile="/var/run/${name}.pid"
+procname="daemon"
+command="/usr/sbin/daemon"
+command_args="-f -R 10 -P ${pidfile} /usr/local/opnsense/scripts/OPNsense/Qos/adaptive_shaper.py run"
+start_precmd="${name}_prestart"
+
+qos_adaptive_prestart()
+{
+	/usr/local/opnsense/scripts/OPNsense/Qos/configure.php > /dev/null 2>&1 || true
+}
+
+run_rc_command "$1"

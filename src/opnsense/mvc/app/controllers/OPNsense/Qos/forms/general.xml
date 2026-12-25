@@ -1,0 +1,443 @@
+<form>
+    <field>
+        <type>header</type>
+        <label>Adaptive shaping</label>
+    </field>
+    <field>
+        <id>qos.general.adaptive_enabled</id>
+        <label>Enable adaptive shaping</label>
+        <type>checkbox</type>
+        <help>Tune the download and upload pipe of every line that has "adaptive" set, from live latency. The same as the Enable button on the Adaptive tab.</help>
+    </field>
+    <field>
+        <id>qos.general.adaptive_interval</id>
+        <label>Interval (seconds)</label>
+        <type>text</type>
+        <help>Seconds between two measurements.</help>
+    </field>
+    <field>
+        <id>qos.general.adaptive_load_pct</id>
+        <label>Loaded at (%)</label>
+        <type>text</type>
+        <help>A direction only counts as loaded (and may be cut) above this share of its current rate.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.general.adaptive_severe_ms</id>
+        <label>Severe delay (ms)</label>
+        <type>text</type>
+        <help>Latency rise over the idle baseline that cuts a loaded direction every cycle.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.general.adaptive_moderate_ms</id>
+        <label>Moderate delay (ms)</label>
+        <type>text</type>
+        <help>Latency rise that cuts download once per hold period.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.general.adaptive_upload_moderate_ms</id>
+        <label>Moderate delay, upload (ms)</label>
+        <type>text</type>
+        <help>Upload often adds some latency by itself when busy; use a higher value than for download if so.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.general.adaptive_recover_ms</id>
+        <label>Recover below (ms)</label>
+        <type>text</type>
+        <help>Latency rise under which the rate may climb again.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.general.adaptive_hold_cycles</id>
+        <label>Hold cycles</label>
+        <type>text</type>
+        <help>Cycles to wait after a moderate cut before cutting that direction again.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.general.adaptive_good_cycles</id>
+        <label>Good cycles before a climb</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.general.adaptive_step_down_kbit</id>
+        <label>Download climb step (Kbit/s)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.general.adaptive_step_up_kbit</id>
+        <label>Upload climb step (Kbit/s)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <type>header</type>
+        <label>Policies and device routing</label>
+    </field>
+    <field>
+        <id>qos.general.local_alias</id>
+        <label>Local networks alias</label>
+        <type>text</type>
+        <help>Device routes send everything except this alias out the chosen gateway, so local traffic stays local. Created with the private ranges when missing; point it at your own alias if you have one.</help>
+    </field>
+    <field>
+        <id>qos.general.policy_view_pattern</id>
+        <label>Show other rules matching</label>
+        <type>text</type>
+        <help>Regular expression on the rule description. Firewall rules created by this plugin are always shown; rules matching this pattern are shown too and can be edited or disabled from the policies tab.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.wanpolicy.group</id>
+        <label>WAN policy group</label>
+        <type>text</type>
+        <help>Gateway group whose failover/round-robin mode the WAN policy API may switch. Leave empty to disable that endpoint.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <type>header</type>
+        <label>Device-level overflow</label>
+    </field>
+    <field>
+        <id>qos.overflow.line</id>
+        <label>Watched line</label>
+        <type>text</type>
+        <help>Name of the line whose saturation moves devices (see Lines).</help>
+    </field>
+    <field>
+        <id>qos.overflow.target_gateway</id>
+        <label>Overflow gateway</label>
+        <type>text</type>
+        <help>Gateway, group or gateway choice key that moved devices use.</help>
+    </field>
+    <field>
+        <id>qos.overflow.target_line</id>
+        <label>Overflow line</label>
+        <type>text</type>
+        <help>Line behind the overflow gateway; its download pipe tells whether it has room. Optional.</help>
+    </field>
+    <field>
+        <id>qos.overflow.interfaces</id>
+        <label>Internal interfaces</label>
+        <type>text</type>
+        <help>Interfaces (for example lan,opt1) the overflow rule applies to. Empty: every internal interface.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.overflow.exclude</id>
+        <label>Never move</label>
+        <type>text</type>
+        <help>Device addresses that are never moved. The firewall itself and gateway next hops are always excluded.</help>
+    </field>
+    <field>
+        <id>qos.overflow.follow_gateways</id>
+        <label>Movable assignments</label>
+        <type>text</type>
+        <help>Devices explicitly routed to these gateways or groups may still be moved (the WAN policy group is always included). Devices pinned to any other gateway are never moved.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.overflow.high_pct</id>
+        <label>Saturated at (%)</label>
+        <type>text</type>
+    </field>
+    <field>
+        <id>qos.overflow.low_pct</id>
+        <label>Released below (%)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.overflow.sustain_seconds</id>
+        <label>Sustained for (seconds)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.overflow.cooldown_seconds</id>
+        <label>At most one move every (seconds)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.overflow.target_max_pct</id>
+        <label>Overflow line busy at (%)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.overflow.min_device_kbps</id>
+        <label>Ignore devices below (Kbit/s)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.overflow.idle_kbps</id>
+        <label>Idle below (Kbit/s)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.overflow.idle_seconds</id>
+        <label>Return after idle (seconds)</label>
+        <type>text</type>
+    </field>
+    <field>
+        <id>qos.overflow.probe_url</id>
+        <label>Capacity probe URL</label>
+        <type>text</type>
+        <help>Optional. When set, the monitor downloads from here now and then to find out what the watched line really delivers (some providers throttle below the shaper rate). Uses data; leave empty to never probe.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.overflow.probe_every</id>
+        <label>Probe every (seconds)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.overflow.probe_every_throttled</id>
+        <label>Probe every while throttled (seconds)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.overflow.throttle_ratio_pct</id>
+        <label>Throttled below (% of pipe)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.overflow.high_pct_throttled</id>
+        <label>Saturated at while throttled (%)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <type>header</type>
+        <label>Network test</label>
+    </field>
+    <field>
+        <id>qos.nettest.download_url</id>
+        <label>Download URL</label>
+        <type>text</type>
+        <help>Large file used to load a line during bufferbloat and speed tests.</help>
+    </field>
+    <field>
+        <id>qos.nettest.upload_url</id>
+        <label>Upload URL</label>
+        <type>text</type>
+        <help>Endpoint that accepts a POST body, used for upload tests.</help>
+    </field>
+    <field>
+        <id>qos.nettest.load_seconds</id>
+        <label>Load duration (seconds)</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.nettest.speedtest_min_interval</id>
+        <label>Minimum seconds between speed tests</label>
+        <type>text</type>
+        <help>Per line. Protects metered data plans from scripts that run tests in a loop. 0 disables the limit.</help>
+    </field>
+    <field>
+        <type>header</type>
+        <label>Provider database</label>
+    </field>
+    <field>
+        <id>qos.providerdb.schedule</id>
+        <label>Refresh daily</label>
+        <type>checkbox</type>
+        <help>Resolve the provider domains once a day (System > Settings > Cron is not needed).</help>
+    </field>
+    <field>
+        <id>qos.providerdb.hour</id>
+        <label>Hour</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.providerdb.minute</id>
+        <label>Minute</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.providerdb.builtin</id>
+        <label>Use built-in domain lists</label>
+        <type>checkbox</type>
+    </field>
+    <field>
+        <id>qos.providerdb.google_ranges</id>
+        <label>Add Google address ranges to streaming</label>
+        <type>checkbox</type>
+        <help>Adds every published Google prefix to the streaming list, for clients that use encrypted DNS. Broad: it also matches other Google services.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.providerdb.max_entries</id>
+        <label>Addresses kept per category</label>
+        <type>text</type>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.providerdb.streaming_domains</id>
+        <label>Extra streaming domains</label>
+        <type>select_multiple</type>
+        <advanced>true</advanced>
+        <style>tokenize</style>
+        <allownew>true</allownew>
+    </field>
+    <field>
+        <id>qos.providerdb.gaming_domains</id>
+        <label>Extra gaming domains</label>
+        <type>select_multiple</type>
+        <advanced>true</advanced>
+        <style>tokenize</style>
+        <allownew>true</allownew>
+    </field>
+    <field>
+        <id>qos.providerdb.voip_domains</id>
+        <label>Extra voip domains</label>
+        <type>select_multiple</type>
+        <advanced>true</advanced>
+        <style>tokenize</style>
+        <allownew>true</allownew>
+    </field>
+    <field>
+        <id>qos.providerdb.browsing_domains</id>
+        <label>Extra browsing domains</label>
+        <type>select_multiple</type>
+        <advanced>true</advanced>
+        <style>tokenize</style>
+        <allownew>true</allownew>
+    </field>
+    <field>
+        <id>qos.providerdb.social_domains</id>
+        <label>Extra social domains</label>
+        <type>select_multiple</type>
+        <advanced>true</advanced>
+        <style>tokenize</style>
+        <allownew>true</allownew>
+    </field>
+    <field>
+        <id>qos.providerdb.downloads_domains</id>
+        <label>Extra downloads domains</label>
+        <type>select_multiple</type>
+        <advanced>true</advanced>
+        <style>tokenize</style>
+        <allownew>true</allownew>
+    </field>
+    <field>
+        <id>qos.providerdb.cloud_backup_domains</id>
+        <label>Extra cloud backup domains</label>
+        <type>select_multiple</type>
+        <advanced>true</advanced>
+        <style>tokenize</style>
+        <allownew>true</allownew>
+    </field>
+    <field>
+        <id>qos.providerdb.video_calls_domains</id>
+        <label>Extra video calls domains</label>
+        <type>select_multiple</type>
+        <advanced>true</advanced>
+        <style>tokenize</style>
+        <allownew>true</allownew>
+    </field>
+    <field>
+        <type>header</type>
+        <label>Priority queues</label>
+    </field>
+    <field>
+        <id>qos.priorities.dns_ack_queues</id>
+        <label>DNS &amp; TCP ACK queues</label>
+        <type>text</type>
+        <help>Shaper queue numbers whose weight this category sets. Empty: queues whose description contains QOS_PRIORITY_.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.priorities.gaming_queues</id>
+        <label>Gaming queues</label>
+        <type>text</type>
+        <help>Comma separated shaper queue numbers. Empty: queues whose description contains QOS_GAMING_.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.priorities.voip_queues</id>
+        <label>VoIP &amp; calls queues</label>
+        <type>text</type>
+        <help>Comma separated shaper queue numbers. Empty: queues whose description contains QOS_VOIP_.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.priorities.streaming_queues</id>
+        <label>Video streaming queues</label>
+        <type>text</type>
+        <help>Comma separated shaper queue numbers. Empty: queues whose description contains QOS_STREAMING_.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.priorities.browsing_queues</id>
+        <label>Interactive browsing queues</label>
+        <type>text</type>
+        <help>Comma separated shaper queue numbers. Empty: queues whose description contains QOS_BROWSING_.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.priorities.video_calls_queues</id>
+        <label>Video conferencing queues</label>
+        <type>text</type>
+        <help>Comma separated shaper queue numbers. Empty: queues whose description contains QOS_VIDEO_CALLS_.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.priorities.social_queues</id>
+        <label>Social &amp; messaging queues</label>
+        <type>text</type>
+        <help>Comma separated shaper queue numbers. Empty: queues whose description contains QOS_SOCIAL_.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.priorities.downloads_queues</id>
+        <label>Downloads &amp; updates queues</label>
+        <type>text</type>
+        <help>Comma separated shaper queue numbers. Empty: queues whose description contains QOS_DOWNLOADS_.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.priorities.cloud_backup_queues</id>
+        <label>Cloud backup &amp; sync queues</label>
+        <type>text</type>
+        <help>Comma separated shaper queue numbers. Empty: queues whose description contains QOS_CLOUD_BACKUP_.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <id>qos.priorities.bulk_p2p_queues</id>
+        <label>P2P &amp; bulk queues</label>
+        <type>text</type>
+        <help>Comma separated shaper queue numbers. Empty: queues whose description contains QOS_BULK_P2P_.</help>
+        <advanced>true</advanced>
+    </field>
+    <field>
+        <type>header</type>
+        <label>Housekeeping</label>
+    </field>
+    <field>
+        <id>qos.general.backup_keep</id>
+        <label>Backups to keep</label>
+        <type>text</type>
+        <help>Configuration backups this plugin keeps in /conf/qos-backups; older ones are removed.</help>
+    </field>
+    <field>
+        <id>qos.general.cleanup_on_uninstall</id>
+        <label>Clean up on uninstall</label>
+        <type>checkbox</type>
+        <help>When the package is removed, also remove the firewall rules, aliases and outbound NAT entries this plugin created (a final backup is written to /conf/qos-backups first).</help>
+    </field>
+</form>

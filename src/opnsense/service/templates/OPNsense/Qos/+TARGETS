@@ -1,0 +1,2 @@
+rc.conf.d.qos_adaptive:/etc/rc.conf.d/qos_adaptive
+rc.conf.d.qos_overflow:/etc/rc.conf.d/qos_overflow

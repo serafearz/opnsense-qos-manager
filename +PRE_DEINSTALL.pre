@@ -1,0 +1,5 @@
+# On upgrade (PKG_UPGRADE=true) the old package's pre-deinstall runs too:
+# keep everything then, only clean up on a real removal.
+if [ "${PKG_UPGRADE:-}" != "true" ] && [ -x /usr/local/opnsense/scripts/OPNsense/Qos/cleanup.php ]; then
+	/usr/local/opnsense/scripts/OPNsense/Qos/cleanup.php || true
+fi

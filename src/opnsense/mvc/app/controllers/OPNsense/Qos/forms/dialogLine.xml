@@ -1,0 +1,76 @@
+<form>
+    <field>
+        <id>line.enabled</id>
+        <label>Enabled</label>
+        <type>checkbox</type>
+    </field>
+    <field>
+        <id>line.name</id>
+        <label>Name</label>
+        <type>text</type>
+        <help>Short key used in the API and in tests, for example wan or wan2.</help>
+    </field>
+    <field>
+        <id>line.description</id>
+        <label>Description</label>
+        <type>text</type>
+        <help>Shown in the page, for example the provider name.</help>
+    </field>
+    <field>
+        <id>line.gateway</id>
+        <label>Gateway</label>
+        <type>dropdown</type>
+        <help>The gateway this line leaves through.</help>
+    </field>
+    <field>
+        <id>line.pipe_down</id>
+        <label>Download pipe</label>
+        <type>dropdown</type>
+        <help>Shaper pipe that limits this line in the download direction.</help>
+    </field>
+    <field>
+        <id>line.pipe_up</id>
+        <label>Upload pipe</label>
+        <type>dropdown</type>
+        <help>Shaper pipe that limits this line in the upload direction.</help>
+    </field>
+    <field>
+        <id>line.adaptive</id>
+        <label>Adaptive</label>
+        <type>checkbox</type>
+        <help>Let the adaptive shaper tune both pipes between the limits below.</help>
+    </field>
+    <field>
+        <id>line.min_down</id>
+        <label>Download minimum (Kbit/s)</label>
+        <type>text</type>
+    </field>
+    <field>
+        <id>line.max_down</id>
+        <label>Download maximum (Kbit/s)</label>
+        <type>text</type>
+        <help>Around 90% of what the line really delivers.</help>
+    </field>
+    <field>
+        <id>line.min_up</id>
+        <label>Upload minimum (Kbit/s)</label>
+        <type>text</type>
+    </field>
+    <field>
+        <id>line.max_up</id>
+        <label>Upload maximum (Kbit/s)</label>
+        <type>text</type>
+    </field>
+    <field>
+        <id>line.ping_target</id>
+        <label>Ping target</label>
+        <type>text</type>
+        <help>Address pinged through this line to measure latency.</help>
+    </field>
+    <field>
+        <id>line.nettest</id>
+        <label>Network tests</label>
+        <type>checkbox</type>
+        <help>Offer bufferbloat and speed tests for this line.</help>
+    </field>
+</form>

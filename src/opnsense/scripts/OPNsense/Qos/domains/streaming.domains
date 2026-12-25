@@ -1,0 +1,26 @@
+# Built-in streaming domains for the QoS Manager provider database.
+# One domain per line; subdomains seen in the resolver cache are included.
+# Add your own under Settings > Provider database instead of editing this file.
+netflix.com
+nflxvideo.net
+nflxso.net
+youtube.com
+googlevideo.com
+ytimg.com
+disneyplus.com
+bamgrid.com
+dssott.com
+primevideo.com
+aiv-cdn.net
+media-amazon.com
+twitch.tv
+ttvnw.net
+hulu.com
+hulustream.com
+max.com
+hbomaxcdn.com
+paramountplus.com
+cbsivideo.com
+vimeo.com
+vimeocdn.com
+tv.apple.com

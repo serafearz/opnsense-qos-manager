@@ -1,0 +1,5 @@
+{% if helpers.exists('OPNsense.Qos.overflow.enabled') and OPNsense.Qos.overflow.enabled == '1' %}
+qos_overflow_enable="YES"
+{% else %}
+qos_overflow_enable="NO"
+{% endif %}

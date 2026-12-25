@@ -1,0 +1,11 @@
+# Built-in downloads domains for the QoS Manager provider database.
+# One domain per line; subdomains seen in the resolver cache are included.
+# Add your own under Settings > Provider database instead of editing this file.
+windowsupdate.com
+update.microsoft.com
+delivery.mp.microsoft.com
+officecdn.microsoft.com
+swcdn.apple.com
+updates.cdn-apple.com
+steamcontent.com
+epicgames-download1.akamaized.net

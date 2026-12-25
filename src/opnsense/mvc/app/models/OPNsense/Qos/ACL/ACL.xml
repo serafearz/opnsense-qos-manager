@@ -1,0 +1,30 @@
+<acl>
+    <!-- Full control: the page, every read and every write endpoint. -->
+    <page-firewall-qos>
+        <name>Firewall: Shaper: QoS Manager</name>
+        <patterns>
+            <pattern>ui/qos/*</pattern>
+            <pattern>api/qos/*</pattern>
+        </patterns>
+    </page-firewall-qos>
+    <!-- Read only: status and the read endpoints of the control and settings
+         controllers. Grant this alone to a monitoring user or a phone app that
+         should see but not change anything. -->
+    <page-firewall-qos-status>
+        <name>Firewall: Shaper: QoS Manager (read only)</name>
+        <patterns>
+            <pattern>ui/qos</pattern>
+            <pattern>api/qos/status/*</pattern>
+            <pattern>api/qos/control/priorities</pattern>
+            <pattern>api/qos/control/devices</pattern>
+            <pattern>api/qos/control/adaptive_status</pattern>
+            <pattern>api/qos/control/scheduler_status</pattern>
+            <pattern>api/qos/settings/get</pattern>
+            <pattern>api/qos/settings/search_line</pattern>
+            <pattern>api/qos/settings/get_line*</pattern>
+            <pattern>api/qos/settings/search_choice</pattern>
+            <pattern>api/qos/settings/get_choice*</pattern>
+            <pattern>api/qos/service/status</pattern>
+        </patterns>
+    </page-firewall-qos-status>
+</acl>

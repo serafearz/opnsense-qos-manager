@@ -1,0 +1,10 @@
+# Built-in video_calls domains for the QoS Manager provider database.
+# One domain per line; subdomains seen in the resolver cache are included.
+# Add your own under Settings > Provider database instead of editing this file.
+zoom.us
+zoom.com
+teams.microsoft.com
+meet.google.com
+facetime.apple.com
+webex.com
+discord.media

@@ -1,0 +1,7 @@
+<menu>
+    <Firewall>
+        <Shaper>
+            <QosManager VisibleName="QoS Manager" order="45" url="/ui/qos"/>
+        </Shaper>
+    </Firewall>
+</menu>

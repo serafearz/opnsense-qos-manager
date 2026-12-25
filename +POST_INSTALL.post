@@ -1,0 +1,10 @@
+mkdir -p /var/db/qos /var/log/qos
+chmod 0755 /var/db/qos
+if [ -x /usr/local/opnsense/scripts/OPNsense/Qos/configure.php ]; then
+	/usr/local/opnsense/scripts/OPNsense/Qos/configure.php > /dev/null 2>&1 || true
+fi
+if [ -x /usr/local/sbin/configctl ]; then
+	/usr/local/sbin/configctl -q cron restart > /dev/null 2>&1 || true
+	/usr/local/sbin/configctl -q syslog restart > /dev/null 2>&1 || true
+	/usr/local/sbin/configctl -q qos restart > /dev/null 2>&1 || true
+fi

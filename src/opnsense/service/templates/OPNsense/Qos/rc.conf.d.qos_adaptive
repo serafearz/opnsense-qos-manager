@@ -1,0 +1,5 @@
+{% if helpers.exists('OPNsense.Qos.general.adaptive_enabled') and OPNsense.Qos.general.adaptive_enabled == '1' %}
+qos_adaptive_enable="YES"
+{% else %}
+qos_adaptive_enable="NO"
+{% endif %}

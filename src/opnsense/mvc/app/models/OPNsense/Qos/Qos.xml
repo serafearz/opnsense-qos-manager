@@ -1,0 +1,437 @@
+<model>
+    <mount>//OPNsense/Qos</mount>
+    <version>2.0.0</version>
+    <description>QoS Manager settings</description>
+    <items>
+        <general>
+            <adaptive_enabled type="BooleanField">
+                <Default>0</Default>
+                <Required>Y</Required>
+            </adaptive_enabled>
+            <adaptive_interval type="IntegerField">
+                <Default>1</Default>
+                <MinimumValue>1</MinimumValue>
+                <MaximumValue>30</MaximumValue>
+                <Required>Y</Required>
+            </adaptive_interval>
+            <adaptive_load_pct type="IntegerField">
+                <Default>55</Default>
+                <MinimumValue>5</MinimumValue>
+                <MaximumValue>100</MaximumValue>
+                <Required>Y</Required>
+            </adaptive_load_pct>
+            <adaptive_severe_ms type="IntegerField">
+                <Default>25</Default>
+                <MinimumValue>2</MinimumValue>
+                <MaximumValue>1000</MaximumValue>
+                <Required>Y</Required>
+            </adaptive_severe_ms>
+            <adaptive_moderate_ms type="IntegerField">
+                <Default>10</Default>
+                <MinimumValue>1</MinimumValue>
+                <MaximumValue>1000</MaximumValue>
+                <Required>Y</Required>
+            </adaptive_moderate_ms>
+            <adaptive_upload_moderate_ms type="IntegerField">
+                <Default>10</Default>
+                <MinimumValue>1</MinimumValue>
+                <MaximumValue>1000</MaximumValue>
+                <Required>Y</Required>
+            </adaptive_upload_moderate_ms>
+            <adaptive_recover_ms type="IntegerField">
+                <Default>8</Default>
+                <MinimumValue>0</MinimumValue>
+                <MaximumValue>1000</MaximumValue>
+                <Required>Y</Required>
+            </adaptive_recover_ms>
+            <adaptive_hold_cycles type="IntegerField">
+                <Default>3</Default>
+                <MinimumValue>0</MinimumValue>
+                <MaximumValue>100</MaximumValue>
+                <Required>Y</Required>
+            </adaptive_hold_cycles>
+            <adaptive_good_cycles type="IntegerField">
+                <Default>10</Default>
+                <MinimumValue>1</MinimumValue>
+                <MaximumValue>1000</MaximumValue>
+                <Required>Y</Required>
+            </adaptive_good_cycles>
+            <adaptive_step_down_kbit type="IntegerField">
+                <Default>2000</Default>
+                <MinimumValue>1</MinimumValue>
+                <MaximumValue>1000000</MaximumValue>
+                <Required>Y</Required>
+            </adaptive_step_down_kbit>
+            <adaptive_step_up_kbit type="IntegerField">
+                <Default>200</Default>
+                <MinimumValue>1</MinimumValue>
+                <MaximumValue>1000000</MaximumValue>
+                <Required>Y</Required>
+            </adaptive_step_up_kbit>
+            <policy_view_pattern type="TextField">
+                <Default>^QOS GUI</Default>
+                <Mask>/^.{1,200}$/</Mask>
+                <Required>Y</Required>
+                <ValidationMessage>Enter a regular expression of at most 200 characters.</ValidationMessage>
+            </policy_view_pattern>
+            <local_alias type="TextField">
+                <Default>QOS_LOCAL_NETWORKS</Default>
+                <Mask>/^[a-zA-Z0-9_]{1,32}$/</Mask>
+                <Required>Y</Required>
+                <ValidationMessage>An alias name may only contain letters, digits and underscores (at most 32).</ValidationMessage>
+            </local_alias>
+            <backup_keep type="IntegerField">
+                <Default>50</Default>
+                <MinimumValue>5</MinimumValue>
+                <MaximumValue>1000</MaximumValue>
+                <Required>Y</Required>
+            </backup_keep>
+            <cleanup_on_uninstall type="BooleanField">
+                <Default>1</Default>
+                <Required>Y</Required>
+            </cleanup_on_uninstall>
+        </general>
+        <lines>
+            <line type="ArrayField">
+                <enabled type="BooleanField">
+                    <Default>1</Default>
+                    <Required>Y</Required>
+                </enabled>
+                <name type="TextField">
+                    <Required>Y</Required>
+                    <Mask>/^[a-z][a-z0-9_]{0,15}$/</Mask>
+                    <ValidationMessage>Use 1-16 lower case letters, digits or underscores, starting with a letter (for example wan2).</ValidationMessage>
+                    <Constraints>
+                        <check001>
+                            <type>UniqueConstraint</type>
+                            <ValidationMessage>Another line already uses this name.</ValidationMessage>
+                        </check001>
+                    </Constraints>
+                </name>
+                <description type="DescriptionField"/>
+                <gateway type="JsonKeyValueStoreField">
+                    <ConfigdPopulateAct>interface gateways list -l</ConfigdPopulateAct>
+                    <Required>Y</Required>
+                </gateway>
+                <pipe_down type="ModelRelationField">
+                    <Model>
+                        <pipes>
+                            <source>OPNsense.TrafficShaper.TrafficShaper</source>
+                            <items>pipes.pipe</items>
+                            <display>description</display>
+                        </pipes>
+                    </Model>
+                    <ValidationMessage>Related shaper pipe not found.</ValidationMessage>
+                </pipe_down>
+                <pipe_up type="ModelRelationField">
+                    <Model>
+                        <pipes>
+                            <source>OPNsense.TrafficShaper.TrafficShaper</source>
+                            <items>pipes.pipe</items>
+                            <display>description</display>
+                        </pipes>
+                    </Model>
+                    <ValidationMessage>Related shaper pipe not found.</ValidationMessage>
+                </pipe_up>
+                <adaptive type="BooleanField">
+                    <Default>0</Default>
+                    <Required>Y</Required>
+                </adaptive>
+                <min_down type="IntegerField">
+                    <Default>5000</Default>
+                    <MinimumValue>100</MinimumValue>
+                    <MaximumValue>100000000</MaximumValue>
+                    <Required>Y</Required>
+                </min_down>
+                <max_down type="IntegerField">
+                    <Default>50000</Default>
+                    <MinimumValue>100</MinimumValue>
+                    <MaximumValue>100000000</MaximumValue>
+                    <Required>Y</Required>
+                </max_down>
+                <min_up type="IntegerField">
+                    <Default>1000</Default>
+                    <MinimumValue>100</MinimumValue>
+                    <MaximumValue>100000000</MaximumValue>
+                    <Required>Y</Required>
+                </min_up>
+                <max_up type="IntegerField">
+                    <Default>10000</Default>
+                    <MinimumValue>100</MinimumValue>
+                    <MaximumValue>100000000</MaximumValue>
+                    <Required>Y</Required>
+                </max_up>
+                <ping_target type="NetworkField">
+                    <Default>1.1.1.1</Default>
+                    <NetMaskAllowed>N</NetMaskAllowed>
+                    <AddressFamily>ipv4</AddressFamily>
+                    <Required>Y</Required>
+                </ping_target>
+                <nettest type="BooleanField">
+                    <Default>1</Default>
+                    <Required>Y</Required>
+                </nettest>
+            </line>
+        </lines>
+        <gateway_choices>
+            <choice type="ArrayField">
+                <key type="TextField">
+                    <Required>Y</Required>
+                    <Mask>/^[a-z][a-z0-9_]{0,31}$/</Mask>
+                    <ValidationMessage>Use 1-32 lower case letters, digits or underscores, starting with a letter.</ValidationMessage>
+                    <Constraints>
+                        <check001>
+                            <type>UniqueConstraint</type>
+                            <ValidationMessage>This key is already used.</ValidationMessage>
+                        </check001>
+                    </Constraints>
+                </key>
+                <gateway type="TextField">
+                    <Required>Y</Required>
+                    <Mask>/^[a-zA-Z0-9_\-]{1,64}$/</Mask>
+                    <ValidationMessage>Enter the name of a gateway or gateway group.</ValidationMessage>
+                </gateway>
+                <label type="DescriptionField"/>
+            </choice>
+        </gateway_choices>
+        <priorities>
+            <dns_ack_queues type="TextField">
+                <Mask>/^\d{1,5}(,\d{1,5}){0,63}$/</Mask>
+                <ValidationMessage>Enter shaper queue numbers separated by commas, or leave empty.</ValidationMessage>
+            </dns_ack_queues>
+            <gaming_queues type="TextField">
+                <Mask>/^\d{1,5}(,\d{1,5}){0,63}$/</Mask>
+                <ValidationMessage>Enter shaper queue numbers separated by commas, or leave empty.</ValidationMessage>
+            </gaming_queues>
+            <voip_queues type="TextField">
+                <Mask>/^\d{1,5}(,\d{1,5}){0,63}$/</Mask>
+                <ValidationMessage>Enter shaper queue numbers separated by commas, or leave empty.</ValidationMessage>
+            </voip_queues>
+            <streaming_queues type="TextField">
+                <Mask>/^\d{1,5}(,\d{1,5}){0,63}$/</Mask>
+                <ValidationMessage>Enter shaper queue numbers separated by commas, or leave empty.</ValidationMessage>
+            </streaming_queues>
+            <browsing_queues type="TextField">
+                <Mask>/^\d{1,5}(,\d{1,5}){0,63}$/</Mask>
+                <ValidationMessage>Enter shaper queue numbers separated by commas, or leave empty.</ValidationMessage>
+            </browsing_queues>
+            <video_calls_queues type="TextField">
+                <Mask>/^\d{1,5}(,\d{1,5}){0,63}$/</Mask>
+                <ValidationMessage>Enter shaper queue numbers separated by commas, or leave empty.</ValidationMessage>
+            </video_calls_queues>
+            <social_queues type="TextField">
+                <Mask>/^\d{1,5}(,\d{1,5}){0,63}$/</Mask>
+                <ValidationMessage>Enter shaper queue numbers separated by commas, or leave empty.</ValidationMessage>
+            </social_queues>
+            <downloads_queues type="TextField">
+                <Mask>/^\d{1,5}(,\d{1,5}){0,63}$/</Mask>
+                <ValidationMessage>Enter shaper queue numbers separated by commas, or leave empty.</ValidationMessage>
+            </downloads_queues>
+            <cloud_backup_queues type="TextField">
+                <Mask>/^\d{1,5}(,\d{1,5}){0,63}$/</Mask>
+                <ValidationMessage>Enter shaper queue numbers separated by commas, or leave empty.</ValidationMessage>
+            </cloud_backup_queues>
+            <bulk_p2p_queues type="TextField">
+                <Mask>/^\d{1,5}(,\d{1,5}){0,63}$/</Mask>
+                <ValidationMessage>Enter shaper queue numbers separated by commas, or leave empty.</ValidationMessage>
+            </bulk_p2p_queues>
+        </priorities>
+        <overflow>
+            <enabled type="BooleanField">
+                <Default>0</Default>
+                <Required>Y</Required>
+            </enabled>
+            <line type="TextField">
+                <Mask>/^[a-z][a-z0-9_]{0,15}$/</Mask>
+                <ValidationMessage>Enter the name of a configured line.</ValidationMessage>
+            </line>
+            <target_line type="TextField">
+                <Mask>/^[a-z][a-z0-9_]{0,15}$/</Mask>
+                <ValidationMessage>Enter the name of a configured line.</ValidationMessage>
+            </target_line>
+            <target_gateway type="TextField">
+                <Mask>/^[a-zA-Z0-9_\-]{1,64}$/</Mask>
+                <ValidationMessage>Enter the name of a gateway or gateway group.</ValidationMessage>
+            </target_gateway>
+            <interfaces type="TextField">
+                <Mask>/^[a-z0-9_]{1,32}(,[a-z0-9_]{1,32}){0,63}$/</Mask>
+                <ValidationMessage>Enter internal interface identifiers (for example lan,opt1) separated by commas, or leave empty for all internal interfaces.</ValidationMessage>
+            </interfaces>
+            <exclude type="TextField">
+                <Mask>/^[0-9.]{7,15}(,[0-9.]{7,15}){0,255}$/</Mask>
+                <ValidationMessage>Enter IPv4 addresses separated by commas.</ValidationMessage>
+            </exclude>
+            <follow_gateways type="TextField">
+                <Mask>/^[a-zA-Z0-9_\-]{1,64}(,[a-zA-Z0-9_\-]{1,64}){0,31}$/</Mask>
+                <ValidationMessage>Enter gateway or group names separated by commas.</ValidationMessage>
+            </follow_gateways>
+            <high_pct type="IntegerField">
+                <Default>85</Default>
+                <MinimumValue>10</MinimumValue>
+                <MaximumValue>100</MaximumValue>
+                <Required>Y</Required>
+            </high_pct>
+            <low_pct type="IntegerField">
+                <Default>60</Default>
+                <MinimumValue>0</MinimumValue>
+                <MaximumValue>100</MaximumValue>
+                <Required>Y</Required>
+            </low_pct>
+            <sustain_seconds type="IntegerField">
+                <Default>30</Default>
+                <MinimumValue>5</MinimumValue>
+                <MaximumValue>3600</MaximumValue>
+                <Required>Y</Required>
+            </sustain_seconds>
+            <cooldown_seconds type="IntegerField">
+                <Default>60</Default>
+                <MinimumValue>5</MinimumValue>
+                <MaximumValue>86400</MaximumValue>
+                <Required>Y</Required>
+            </cooldown_seconds>
+            <target_max_pct type="IntegerField">
+                <Default>70</Default>
+                <MinimumValue>1</MinimumValue>
+                <MaximumValue>100</MaximumValue>
+                <Required>Y</Required>
+            </target_max_pct>
+            <min_device_kbps type="IntegerField">
+                <Default>3000</Default>
+                <MinimumValue>1</MinimumValue>
+                <MaximumValue>10000000</MaximumValue>
+                <Required>Y</Required>
+            </min_device_kbps>
+            <idle_kbps type="IntegerField">
+                <Default>200</Default>
+                <MinimumValue>1</MinimumValue>
+                <MaximumValue>10000000</MaximumValue>
+                <Required>Y</Required>
+            </idle_kbps>
+            <idle_seconds type="IntegerField">
+                <Default>600</Default>
+                <MinimumValue>60</MinimumValue>
+                <MaximumValue>86400</MaximumValue>
+                <Required>Y</Required>
+            </idle_seconds>
+            <probe_url type="UrlField">
+                <ValidationMessage>Enter a http(s) URL to download from, or leave empty to never probe.</ValidationMessage>
+            </probe_url>
+            <probe_every type="IntegerField">
+                <Default>1800</Default>
+                <MinimumValue>300</MinimumValue>
+                <MaximumValue>86400</MaximumValue>
+                <Required>Y</Required>
+            </probe_every>
+            <probe_every_throttled type="IntegerField">
+                <Default>600</Default>
+                <MinimumValue>120</MinimumValue>
+                <MaximumValue>86400</MaximumValue>
+                <Required>Y</Required>
+            </probe_every_throttled>
+            <throttle_ratio_pct type="IntegerField">
+                <Default>50</Default>
+                <MinimumValue>1</MinimumValue>
+                <MaximumValue>100</MaximumValue>
+                <Required>Y</Required>
+            </throttle_ratio_pct>
+            <high_pct_throttled type="IntegerField">
+                <Default>70</Default>
+                <MinimumValue>10</MinimumValue>
+                <MaximumValue>100</MaximumValue>
+                <Required>Y</Required>
+            </high_pct_throttled>
+        </overflow>
+        <wanpolicy>
+            <group type="TextField">
+                <Mask>/^[a-zA-Z0-9_\-]{1,32}$/</Mask>
+                <ValidationMessage>Enter the name of a gateway group, or leave empty.</ValidationMessage>
+            </group>
+        </wanpolicy>
+        <nettest>
+            <download_url type="UrlField">
+                <Default>https://speed.cloudflare.com/__down?bytes=100000000</Default>
+                <Required>Y</Required>
+            </download_url>
+            <upload_url type="UrlField">
+                <Default>https://speed.cloudflare.com/__up</Default>
+                <Required>Y</Required>
+            </upload_url>
+            <load_seconds type="IntegerField">
+                <Default>8</Default>
+                <MinimumValue>3</MinimumValue>
+                <MaximumValue>30</MaximumValue>
+                <Required>Y</Required>
+            </load_seconds>
+            <speedtest_min_interval type="IntegerField">
+                <Default>3600</Default>
+                <MinimumValue>0</MinimumValue>
+                <MaximumValue>604800</MaximumValue>
+                <Required>Y</Required>
+            </speedtest_min_interval>
+        </nettest>
+        <providerdb>
+            <schedule type="BooleanField">
+                <Default>1</Default>
+                <Required>Y</Required>
+            </schedule>
+            <hour type="IntegerField">
+                <Default>4</Default>
+                <MinimumValue>0</MinimumValue>
+                <MaximumValue>23</MaximumValue>
+                <Required>Y</Required>
+            </hour>
+            <minute type="IntegerField">
+                <Default>17</Default>
+                <MinimumValue>0</MinimumValue>
+                <MaximumValue>59</MaximumValue>
+                <Required>Y</Required>
+            </minute>
+            <builtin type="BooleanField">
+                <Default>1</Default>
+                <Required>Y</Required>
+            </builtin>
+            <google_ranges type="BooleanField">
+                <Default>0</Default>
+                <Required>Y</Required>
+            </google_ranges>
+            <max_entries type="IntegerField">
+                <Default>1500</Default>
+                <MinimumValue>10</MinimumValue>
+                <MaximumValue>20000</MaximumValue>
+                <Required>Y</Required>
+            </max_entries>
+            <streaming_domains type="TextField">
+                <Mask>/^[a-zA-Z0-9.\-]{1,253}(,[a-zA-Z0-9.\-]{1,253}){0,499}$/</Mask>
+                <ValidationMessage>Enter domain names separated by commas.</ValidationMessage>
+            </streaming_domains>
+            <gaming_domains type="TextField">
+                <Mask>/^[a-zA-Z0-9.\-]{1,253}(,[a-zA-Z0-9.\-]{1,253}){0,499}$/</Mask>
+                <ValidationMessage>Enter domain names separated by commas.</ValidationMessage>
+            </gaming_domains>
+            <voip_domains type="TextField">
+                <Mask>/^[a-zA-Z0-9.\-]{1,253}(,[a-zA-Z0-9.\-]{1,253}){0,499}$/</Mask>
+                <ValidationMessage>Enter domain names separated by commas.</ValidationMessage>
+            </voip_domains>
+            <browsing_domains type="TextField">
+                <Mask>/^[a-zA-Z0-9.\-]{1,253}(,[a-zA-Z0-9.\-]{1,253}){0,499}$/</Mask>
+                <ValidationMessage>Enter domain names separated by commas.</ValidationMessage>
+            </browsing_domains>
+            <social_domains type="TextField">
+                <Mask>/^[a-zA-Z0-9.\-]{1,253}(,[a-zA-Z0-9.\-]{1,253}){0,499}$/</Mask>
+                <ValidationMessage>Enter domain names separated by commas.</ValidationMessage>
+            </social_domains>
+            <downloads_domains type="TextField">
+                <Mask>/^[a-zA-Z0-9.\-]{1,253}(,[a-zA-Z0-9.\-]{1,253}){0,499}$/</Mask>
+                <ValidationMessage>Enter domain names separated by commas.</ValidationMessage>
+            </downloads_domains>
+            <cloud_backup_domains type="TextField">
+                <Mask>/^[a-zA-Z0-9.\-]{1,253}(,[a-zA-Z0-9.\-]{1,253}){0,499}$/</Mask>
+                <ValidationMessage>Enter domain names separated by commas.</ValidationMessage>
+            </cloud_backup_domains>
+            <video_calls_domains type="TextField">
+                <Mask>/^[a-zA-Z0-9.\-]{1,253}(,[a-zA-Z0-9.\-]{1,253}){0,499}$/</Mask>
+                <ValidationMessage>Enter domain names separated by commas.</ValidationMessage>
+            </video_calls_domains>
+        </providerdb>
+    </items>
+</model>
