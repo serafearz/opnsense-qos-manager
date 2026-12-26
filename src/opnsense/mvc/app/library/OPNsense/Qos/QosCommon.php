@@ -18,7 +18,7 @@ use OPNsense\Core\Config;
 class QosCommon
 {
     /** Fallback when the package version file is missing (development copy). */
-    public const VERSION = '2.0.0';
+    public const VERSION = '2.0.1';
     /** Bumped only on a breaking API change; additions keep the number. */
     public const API_VERSION = 1;
     public const PACKAGE_NAME = 'qos-manager';
@@ -128,7 +128,11 @@ class QosCommon
 
     private static function pruneBackups(): void
     {
-        $keep = max(5, (int)(string)self::model()->general->backup_keep);
+        $keep = (int)(string)self::model()->general->backup_keep;
+        if ($keep <= 0) {
+            return; /* 0 = keep every backup */
+        }
+        $keep = max(5, $keep);
         foreach (array_slice(self::listBackups(), $keep) as $old) {
             @unlink(self::BACKUP_DIR . '/' . $old['filename']);
         }

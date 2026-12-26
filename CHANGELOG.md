@@ -3,7 +3,25 @@
 All notable changes are listed here. The project uses semantic versioning;
 the API has its own version number (see docs/API.md).
 
-## 2.0.0 - unreleased
+## 2.0.1 - unreleased
+
+### Changed
+- Safer defaults, so an upgrade or uninstall never deletes backups or
+  device routes by surprise:
+  - "Backups to keep" now defaults to 0, which keeps every backup in
+    `/conf/qos-backups/` (any other value, at least 5, still prunes).
+  - "Clean up on uninstall" is now off by default.
+  Installations that already saved these settings keep their values.
+- docs/UPGRADING.md: release the devices 1.x moved before removing it,
+  the 1.x settings that are not migrated, disabling scripts that re-copy
+  1.x files, the 1.x cron jobs, and rolling back without `pkg delete`.
+
+### Added
+- Signed package repository: `tools/make-repo.sh`, `repo/qosmanager.conf`
+  and the repository public key, so the plugin can be installed and
+  updated from System > Firmware > Plugins.
+
+## 2.0.0 - not published
 
 First public release.
 

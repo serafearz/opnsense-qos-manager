@@ -106,9 +106,9 @@ pkg delete os-qos-manager
 
 Removing the package stops its daemons, returns moved devices, puts the
 shaper pipes back at their configured rates and removes its cron job and
-services. With *Clean up on uninstall* (on by default) it also removes the
-firewall rules, outbound NAT entries and aliases it created, after writing
-a final backup to `/conf/qos-backups/`. Your own rules, pipes and queues
+services. With *Clean up on uninstall* (off by default) it also removes the
+firewall rules (including every device route), outbound NAT entries and
+aliases it created, after writing a final backup to `/conf/qos-backups/`. Your own rules, pipes and queues
 are left alone. The plugin's settings (`OPNsense/Qos` in the
 configuration) and the backups directory stay, so a reinstall picks up
 where you left off; delete `/conf/qos-backups/` by hand when you no longer

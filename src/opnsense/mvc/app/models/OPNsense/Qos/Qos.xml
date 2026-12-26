@@ -1,6 +1,6 @@
 <model>
     <mount>//OPNsense/Qos</mount>
-    <version>2.0.0</version>
+    <version>2.0.1</version>
     <description>QoS Manager settings</description>
     <items>
         <general>
@@ -81,13 +81,13 @@
                 <ValidationMessage>An alias name may only contain letters, digits and underscores (at most 32).</ValidationMessage>
             </local_alias>
             <backup_keep type="IntegerField">
-                <Default>50</Default>
-                <MinimumValue>5</MinimumValue>
+                <Default>0</Default>
+                <MinimumValue>0</MinimumValue>
                 <MaximumValue>1000</MaximumValue>
                 <Required>Y</Required>
             </backup_keep>
             <cleanup_on_uninstall type="BooleanField">
-                <Default>1</Default>
+                <Default>0</Default>
                 <Required>Y</Required>
             </cleanup_on_uninstall>
         </general>

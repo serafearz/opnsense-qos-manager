@@ -432,12 +432,12 @@
         <id>qos.general.backup_keep</id>
         <label>Backups to keep</label>
         <type>text</type>
-        <help>Configuration backups this plugin keeps in /conf/qos-backups; older ones are removed.</help>
+        <help>Configuration backups this plugin keeps in /conf/qos-backups. 0 (the default) keeps all of them; any other number (at least 5) removes the oldest ones beyond it.</help>
     </field>
     <field>
         <id>qos.general.cleanup_on_uninstall</id>
         <label>Clean up on uninstall</label>
         <type>checkbox</type>
-        <help>When the package is removed, also remove the firewall rules, aliases and outbound NAT entries this plugin created (a final backup is written to /conf/qos-backups first).</help>
+        <help>Off by default. When on and the package is removed, also remove the firewall rules (including every device route), aliases and outbound NAT entries this plugin created (a final backup is written to /conf/qos-backups first). Upgrades never clean up.</help>
     </field>
 </form>

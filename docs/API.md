@@ -43,7 +43,7 @@ Terms used below:
 Cheap discovery call, no backend work.
 
 ```json
-{"status":"ok","plugin":"os-qos-manager","version":"2.0.0","api_version":1,
+{"status":"ok","plugin":"os-qos-manager","version":"2.0.1","api_version":1,
  "opnsense_version":"26.7","capabilities":["priorities","policy_rules","device_routing",
  "bulk_device_routing","port_policies","adaptive","manual_rates","scheduler","overflow",
  "nettest","provider_db","backups","restore","logs","settings","lines","gateway_choices",
