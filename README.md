@@ -54,18 +54,47 @@ traffic shaper and firewall rules.
 
 ## Install
 
-The plugin is not in the official OPNsense plugin repository. Install the
-package file from the releases page:
+The plugin is not in the official OPNsense plugin repository. It comes
+from its own signed package repository, which OPNsense then treats like
+any community repository: the plugin shows up under System > Firmware >
+Plugins and its updates under System > Firmware > Updates.
 
-```
-# on the firewall, as root (console shell or SSH)
-fetch https://<release location>/os-qos-manager-2.0.0.pkg
-pkg add ./os-qos-manager-2.0.0.pkg
-```
+1. Add the repository (console shell or SSH, as root):
+   ```
+   fetch -o /usr/local/etc/pkg/repos/qosmanager.conf https://<OWNER>.github.io/<REPO>/qosmanager.conf
+   fetch -o /usr/local/etc/pkg/repos/qosmanager.pub  https://<OWNER>.github.io/<REPO>/qosmanager.pub
+   pkg update -f
+   ```
+2. Check the key (optional, recommended):
+   ```
+   sha256 /usr/local/etc/pkg/repos/qosmanager.pub
+   ```
+   must print
+   `83fbe20c4c364730ab4550d9a1c35cb67d7c9090341ee9e2af26e77479ea43f4`.
+   Every catalogue is checked against this key: `pkg update` prints
+   `Invalid signature, removing repository` and offers nothing from it if
+   the repository was not signed with the matching private key.
+   `pkg search os-qos-manager` should list the plugin.
+3. In the web interface: **System > Firmware > Plugins**. Community
+   plugins are hidden at first: click *Click to view the community
+   plugins.* at the bottom of the list, find **os-qos-manager** (tier 4,
+   repository QoSManager) and press **+** to install. Or from the shell:
+   `pkg install os-qos-manager`.
+4. Reload the web interface and open **Firewall > Shaper > QoS Manager**.
 
-Then reload the web interface and open **Firewall > Shaper > QoS Manager**.
-To update later: `pkg add -f ./os-qos-manager-<new version>.pkg` (keeps
-settings and rules). To build the package yourself, see [Building](#building).
+Updates arrive with the normal firmware updates (System > Firmware >
+Updates, or `pkg upgrade os-qos-manager`); settings, rules and backups are
+kept. Coming from a hand-copied 1.x installation? Read
+[docs/UPGRADING.md](docs/UPGRADING.md) **before** installing.
+
+To remove the repository again: uninstall the plugin first if you want,
+then `rm /usr/local/etc/pkg/repos/qosmanager.conf
+/usr/local/etc/pkg/repos/qosmanager.pub && pkg update -f`.
+
+Without the repository, a package file can also be installed directly with
+`pkg add ./os-qos-manager-<version>.pkg`. To build the package yourself,
+see [Building](#building); to publish a repository, see
+[docs/RELEASING.md](docs/RELEASING.md).
 
 ### High availability
 
@@ -100,6 +129,8 @@ stop it.
 
 ## Uninstall
 
+System > Firmware > Plugins, os-qos-manager, the remove button; or
+
 ```
 pkg delete os-qos-manager
 ```
@@ -108,8 +139,8 @@ Removing the package stops its daemons, returns moved devices, puts the
 shaper pipes back at their configured rates and removes its cron job and
 services. With *Clean up on uninstall* (off by default) it also removes the
 firewall rules (including every device route), outbound NAT entries and
-aliases it created, after writing a final backup to `/conf/qos-backups/`. Your own rules, pipes and queues
-are left alone. The plugin's settings (`OPNsense/Qos` in the
+aliases it created, after writing a final backup to `/conf/qos-backups/`.
+Your own rules, pipes and queues are left alone. The plugin's settings (`OPNsense/Qos` in the
 configuration) and the backups directory stay, so a reinstall picks up
 where you left off; delete `/conf/qos-backups/` by hand when you no longer
 need it.
@@ -138,6 +169,8 @@ checkout and run `make package`.
 
 * [docs/API.md](docs/API.md): every endpoint, parameters and responses.
 * [docs/UPGRADING.md](docs/UPGRADING.md): moving from a 1.x installation.
+* [docs/RELEASING.md](docs/RELEASING.md): building and publishing the
+  signed package repository.
 * [CHANGELOG.md](CHANGELOG.md), [SECURITY.md](SECURITY.md),
   [CONTRIBUTING.md](CONTRIBUTING.md).
 

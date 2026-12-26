@@ -20,7 +20,7 @@ else
 fi
 
 echo "== shellcheck"
-SHFILES="src/etc/rc.d/qos_adaptive src/etc/rc.d/qos_overflow src/opnsense/scripts/OPNsense/Qos/service.sh tools/build-pkg.sh tests/lint.sh tests/firewall-check.sh +POST_INSTALL.post +PRE_DEINSTALL.pre +POST_DEINSTALL.post"
+SHFILES="src/etc/rc.d/qos_adaptive src/etc/rc.d/qos_overflow src/opnsense/scripts/OPNsense/Qos/service.sh tools/build-pkg.sh tools/make-repo.sh tests/lint.sh tests/firewall-check.sh +POST_INSTALL.post +PRE_DEINSTALL.pre +POST_DEINSTALL.post"
 if command -v shellcheck > /dev/null 2>&1; then
 	# shellcheck disable=SC2086
 	shellcheck -s sh $SHFILES || fail=1

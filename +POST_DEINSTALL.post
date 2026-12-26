@@ -1,8 +1,12 @@
 # Generated files the package database does not track.
 rm -f /etc/rc.conf.d/qos_adaptive /etc/rc.conf.d/qos_overflow
 rm -rf /var/db/qos
-# Python byte code written at runtime
-rm -rf /usr/local/opnsense/scripts/OPNsense/Qos
+# Python byte code written at runtime. Only the byte code: pkg removes the
+# (then empty) directories itself after this script, and warns when they
+# are already gone.
+if [ -d /usr/local/opnsense/scripts/OPNsense/Qos ]; then
+	find /usr/local/opnsense/scripts/OPNsense/Qos -name __pycache__ -type d -prune -exec rm -rf {} + 2> /dev/null || true
+fi
 rm -f /var/run/qos_adaptive.pid /var/run/qos_overflow.pid
 if [ -x /usr/local/sbin/configctl ]; then
 	/usr/local/sbin/configctl -q cron restart > /dev/null 2>&1 || true
