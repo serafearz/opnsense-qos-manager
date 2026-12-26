@@ -61,8 +61,8 @@ Plugins and its updates under System > Firmware > Updates.
 
 1. Add the repository (console shell or SSH, as root):
    ```
-   fetch -o /usr/local/etc/pkg/repos/qosmanager.conf https://<OWNER>.github.io/<REPO>/qosmanager.conf
-   fetch -o /usr/local/etc/pkg/repos/qosmanager.pub  https://<OWNER>.github.io/<REPO>/qosmanager.pub
+   fetch -o /usr/local/etc/pkg/repos/qosmanager.conf https://serafearz.github.io/opnsense-qos-manager/qosmanager.conf
+   fetch -o /usr/local/etc/pkg/repos/qosmanager.pub  https://serafearz.github.io/opnsense-qos-manager/qosmanager.pub
    pkg update -f
    ```
 2. Check the key (optional, recommended):
